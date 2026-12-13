@@ -6,7 +6,7 @@ function CertLink({ cert, short = false }: { cert: Certification; short?: boolea
       href={cert.href}
       target="_blank"
       rel="noopener noreferrer"
-      className="underline-offset-4 transition-colors hover:text-accent hover:underline motion-reduce:transition-none"
+      className={`underline-offset-4 transition-colors ${short ? "inline-flex min-h-7 items-center" : ""} hover:text-accent hover:underline motion-reduce:transition-none`}
     >
       {short ? cert.short : cert.name}
       <span aria-hidden="true" className={short ? "ml-1" : "ml-2.5"}>
