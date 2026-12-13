@@ -1,6 +1,8 @@
-// Light/dark theme, shared by the nav switch and the command menu.
-// The inline script in layout.tsx applies the saved choice before paint;
-// these helpers read and change it afterwards.
+import { useSyncExternalStore } from "react";
+
+// Light/dark theme, shared by every switch on the site (nav, mobile menu,
+// command menu). The inline script in layout.tsx applies the saved choice
+// before paint; these helpers read and change it afterwards.
 
 export type Theme = "dark" | "light";
 
@@ -28,4 +30,9 @@ export function toggleTheme() {
 export function subscribeTheme(onChange: () => void) {
   window.addEventListener(EVENT, onChange);
   return () => window.removeEventListener(EVENT, onChange);
+}
+
+/** Current theme, or null during the server render and first hydration pass. */
+export function useTheme(): Theme | null {
+  return useSyncExternalStore(subscribeTheme, getTheme, () => null);
 }

@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { navLinks } from "@/lib/site";
+import { CommandTrigger } from "./cmdk/CommandTrigger";
+import { MobileMenu } from "./MobileMenu";
 import { ThemeToggle } from "./ThemeToggle";
 
-// Top bar: name on the left, links + theme switch on the right.
-// The mobile ☰ dropdown and ⌘K menu come later (Day 5).
+// Top bar: name on the left, links + theme switch on the right (md and up),
+// plus a ⌘K badge for the command menu; the ☰ dropdown menu on small screens.
 export function SiteNav() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-bg/85 backdrop-blur">
@@ -27,7 +29,11 @@ export function SiteNav() {
               </li>
             ))}
           </ul>
-          <ThemeToggle />
+          <div className="hidden items-center gap-4 md:flex">
+            <CommandTrigger />
+            <ThemeToggle />
+          </div>
+          <MobileMenu />
         </div>
       </nav>
     </header>
