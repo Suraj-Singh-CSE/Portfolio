@@ -126,7 +126,7 @@ export function CopyEmailButton({ email }: { email: string }) {
           tipHidden || copied ? "" : "peer-hover:opacity-100 peer-focus-visible:opacity-100"
         }`}
       >
-        click to copy · ↗ to open mail
+        click to copy email
       </span>
 
       <div role="status" aria-live="polite" className="sr-only">
