@@ -1,3 +1,5 @@
+import { AboutPreview } from "@/components/home/AboutPreview";
+import { Contact } from "@/components/home/Contact";
 import { Hero } from "@/components/home/Hero";
 import { HowIWork } from "@/components/home/HowIWork";
 import { SelectedWork } from "@/components/home/SelectedWork";
@@ -10,6 +12,8 @@ export default function Home() {
       <Hero />
       <HowIWork />
       <SelectedWork />
+      <AboutPreview />
+      <Contact />
     </>
   );
 }
