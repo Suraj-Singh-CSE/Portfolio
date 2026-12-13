@@ -2,15 +2,16 @@ import { site } from "@/lib/site";
 import { PipelineGraph } from "./hero/PipelineGraph";
 
 // OWNER: helper 1A — hero headline + pipeline graph.
+// While a graph node is open (desktop), the headline and intro dim to 35%.
 export function Hero() {
   return (
-    <section aria-label="Introduction" className="bg-dot-grid">
+    <section aria-label="Introduction" className="group/hero bg-dot-grid">
       <div className="mx-auto max-w-[1440px] px-5 pb-16 pt-10 lg:px-14 lg:pb-6 lg:pt-16">
         <div className="lg:flex lg:items-start lg:justify-between lg:gap-12">
-          <h1 className="text-display-l lg:max-w-[860px] lg:text-display-xl">
+          <h1 className="text-display-l transition-opacity duration-250 ease-out lg:group-has-data-dimhero/hero:opacity-35 lg:max-w-[860px] lg:text-display-xl">
             I build software that makes complex work easier.
           </h1>
-          <div className="mt-6 lg:mt-3 lg:w-[370px] lg:shrink-0">
+          <div className="mt-6 transition-opacity duration-250 ease-out lg:group-has-data-dimhero/hero:opacity-35 lg:mt-3 lg:w-[370px] lg:shrink-0">
             <p className="text-body-m text-muted lg:text-body-l">
               I’m Suraj, a software developer in Bangalore. I build practical web, data, and AI
               solutions around what each problem needs.
