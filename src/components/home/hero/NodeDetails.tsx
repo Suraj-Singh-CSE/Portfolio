@@ -102,7 +102,7 @@ export function SourceAbout() {
         <span className="flex items-center" style={{ gap: t(14) }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- static export, images are unoptimized */}
           <img
-            src="/images/suraj.webp"
+            src="/images/suraj-avatar.webp"
             alt=""
             width={72}
             height={72}

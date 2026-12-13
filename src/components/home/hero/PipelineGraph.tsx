@@ -119,7 +119,7 @@ export function PipelineGraph() {
               corner={
                 // eslint-disable-next-line @next/next/no-img-element -- static export, images are unoptimized
                 <img
-                  src="/images/suraj.webp"
+                  src="/images/suraj-avatar.webp"
                   alt="Suraj Singh"
                   width={44}
                   height={44}

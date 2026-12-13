@@ -6,7 +6,7 @@ import { PipelineGraph } from "./hero/PipelineGraph";
 export function Hero() {
   return (
     <section aria-label="Introduction" className="group/hero bg-dot-grid">
-      <div className="mx-auto max-w-[1440px] px-5 pb-16 pt-10 lg:px-14 lg:pb-6 lg:pt-16">
+      <div className="mx-auto max-w-[1440px] px-5 pb-16 pt-10 md:px-14 lg:pb-6 lg:pt-16">
         <div className="lg:flex lg:items-start lg:justify-between lg:gap-12">
           <h1 className="text-display-l transition-opacity duration-250 ease-out lg:group-has-data-dimhero/hero:opacity-35 lg:max-w-[860px] lg:text-display-xl">
             I build software that makes complex work easier.
