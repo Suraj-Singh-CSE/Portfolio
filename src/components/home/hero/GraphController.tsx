@@ -76,7 +76,15 @@ export function GraphController({ className, children }: { className: string; ch
     // Lay the clone out at its final size (crisp text), then FLIP it from the card's box.
     const clone = card.cloneNode(true) as HTMLElement;
     clone.removeAttribute("href");
+    clone.removeAttribute("aria-describedby");
     clone.setAttribute("aria-hidden", "true");
+    // Always show the open card (border, glow, "open ↵", mini preview) at its final look, even when
+    // the click came before the hover/focus had opened it: set the state and skip its transitions.
+    clone.setAttribute("data-open", "");
+    for (const el of [clone, ...clone.querySelectorAll<HTMLElement>("*")]) {
+      el.style.transition = "none";
+      el.style.transitionDelay = "0s";
+    }
     clone.style.cssText = `position:fixed;z-index:101;margin:0;pointer-events:none;transform-origin:0 0;--t:${t * s}px;--u:${t * s}px;width:${r.width * s}px;left:0;top:0`;
     document.body.append(backdrop, clone);
     zoomEls.current.push(backdrop, clone);
