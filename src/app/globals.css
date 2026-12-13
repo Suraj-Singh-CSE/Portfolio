@@ -129,11 +129,13 @@ body {
   color: var(--text);
 }
 
-/* Clear, visible keyboard focus everywhere */
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 4px;
+/* Clear, visible keyboard focus everywhere.
+   In the base layer so a component's own rounded corners (e.g. pill buttons) win. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

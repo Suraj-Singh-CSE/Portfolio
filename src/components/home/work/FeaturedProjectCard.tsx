@@ -29,7 +29,7 @@ export function FeaturedProjectCard({ project }: { project: Project }) {
         <div className="mt-4 flex flex-wrap items-center gap-6 sm:mt-6 sm:gap-3">
           <Link
             href={caseStudyHref(project.slug)}
-            className="text-mono-m text-accent after:absolute after:inset-0 after:rounded-2xl sm:inline-flex sm:h-11 sm:items-center sm:rounded-full sm:bg-accent sm:px-5 sm:text-on-accent sm:focus-visible:rounded-full!"
+            className="text-mono-m text-accent after:absolute after:inset-0 after:rounded-2xl sm:inline-flex sm:h-11 sm:items-center sm:rounded-full sm:bg-accent sm:px-5 sm:text-on-accent"
           >
             Read case study
             <span className="sr-only">: {project.name}</span>
@@ -40,7 +40,7 @@ export function FeaturedProjectCard({ project }: { project: Project }) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="relative z-10 text-mono-m text-text transition-colors hover:text-accent motion-reduce:transition-none sm:inline-flex sm:h-11 sm:items-center sm:rounded-full sm:border sm:border-border sm:px-5 sm:hover:border-accent-line sm:hover:text-text sm:focus-visible:rounded-full!"
+              className="relative z-10 text-mono-m text-text transition-colors hover:text-accent motion-reduce:transition-none sm:inline-flex sm:h-11 sm:items-center sm:rounded-full sm:border sm:border-border sm:px-5 sm:hover:border-accent-line sm:hover:text-text"
             >
               Live demo
               <span aria-hidden="true">&nbsp;↗</span>
