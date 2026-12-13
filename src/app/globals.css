@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — copied 1:1 from the Figma file "Suraj Singh — Portfolio Design"
+ * (collection "Pipeline / Color", modes Dark + Light).
+ * Dark is the default; <html data-theme="light"> switches to light.
+ */
+:root,
+[data-theme="dark"] {
+  --bg: #0c0e12;
+  --surface: #14171c;
+  --surface-sunken: #0b0d10;
+  --border: #262b33;
+  --grid-dot: #2a2f38;
+  --text: #edeff2;
+  --text-muted: #8a929e;
+  --accent: #3ddc97;
+  --accent-soft: #0f2a1f;
+  --accent-line: #1f5b41;
+  --on-accent: #0c0e12;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f5f6f3;
+  --surface: #ffffff;
+  --surface-sunken: #eef0ec;
+  --border: #d9dde3;
+  --grid-dot: #ccd2da;
+  --text: #0c0e12;
+  --text-muted: #5b6470;
+  --accent: #077a4c;
+  --accent-soft: #e1f5ea;
+  --accent-line: #9ed8bb;
+  --on-accent: #ffffff;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--surface-sunken);
+  --color-border: var(--border);
+  --color-grid-dot: var(--grid-dot);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-on-accent: var(--on-accent);
+
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --radius-node: 10px;
+}
+
+/* Type scale from the Figma text styles */
+@utility text-display-hero {
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+@utility text-display-xl {
+  font-size: clamp(2.75rem, 5vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+}
+@utility text-display-l {
+  font-size: clamp(2.25rem, 4vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+@utility text-heading-m {
+  font-size: 1.625rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+}
+@utility text-heading-s {
+  font-size: 1.25rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+}
+@utility text-body-l {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+@utility text-body-m {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+@utility text-mono-m {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+@utility text-mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* The pipeline dot grid behind the hero */
+@utility bg-dot-grid {
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+/* Clear, visible keyboard focus everywhere.
+   In the base layer so a component's own rounded corners (e.g. pill buttons) win. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
