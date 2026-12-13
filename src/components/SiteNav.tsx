@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { navLinks } from "@/lib/site";
+import { MobileMenu } from "./MobileMenu";
 import { ThemeToggle } from "./ThemeToggle";
 
-// Top bar: name on the left, links + theme switch on the right.
-// The mobile ☰ dropdown and ⌘K menu come later (Day 5).
+// Top bar: name on the left, links + theme switch on the right (md and up),
+// or the ☰ dropdown menu on small screens.
 export function SiteNav() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-bg/85 backdrop-blur">
@@ -27,7 +28,10 @@ export function SiteNav() {
               </li>
             ))}
           </ul>
-          <ThemeToggle />
+          <div className="hidden md:block">
+            <ThemeToggle />
+          </div>
+          <MobileMenu />
         </div>
       </nav>
     </header>
