@@ -69,7 +69,7 @@
   font-weight: 500;
 }
 @utility text-display-l {
-  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-size: clamp(2.25rem, 4vw, 2.75rem);
   line-height: 1.08;
   letter-spacing: -0.02em;
   font-weight: 500;
@@ -129,11 +129,13 @@ body {
   color: var(--text);
 }
 
-/* Clear, visible keyboard focus everywhere */
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 4px;
+/* Clear, visible keyboard focus everywhere.
+   In the base layer so a component's own rounded corners (e.g. pill buttons) win. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
