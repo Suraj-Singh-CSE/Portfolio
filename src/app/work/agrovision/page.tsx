@@ -13,7 +13,7 @@ import {
   StepFlow,
   TwoColText,
 } from "@/components/case";
-import { ComingSoonActions } from "@/components/case/agrovision/ComingSoonActions";
+import { ComingSoonActions } from "@/components/case/ComingSoonActions";
 import { caseStudyHref, projects } from "@/lib/projects";
 import { site } from "@/lib/site";
 
@@ -67,7 +67,7 @@ export default function AgroVisionCaseStudy() {
           { label: "role", value: "Led design, full-stack & a team of 6" },
           { label: "timeline", value: "Mar – Oct 2024" },
           { label: "event", value: "SIH 2024 · Gear Up S3 · 36 hrs" },
-          { label: "result", value: "Cleared internal round 1", accent: true },
+          { label: "result", value: "Cleared internal round\u00a01", accent: true },
         ]}
         // No public repo or video yet, so the actions are rendered as non-link
         // "coming soon" pills inside the media slot (same spot and spacing).

@@ -12,7 +12,7 @@ import {
   StepFlow,
   TwoColText,
 } from "@/components/case";
-import { ComingSoonActions } from "@/components/case/elite/ComingSoonActions";
+import { ComingSoonActions } from "@/components/case/ComingSoonActions";
 import { EliteLandingMock } from "@/components/case/elite/EliteLandingMock";
 import { caseStudyHref, projects } from "@/lib/projects";
 import { site } from "@/lib/site";

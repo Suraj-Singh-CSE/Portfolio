@@ -48,6 +48,8 @@
  * ArrowList       items: ReactNode[], divided? — accent "→" bullets.
  * Highlights      items: ReactNode[] — ArrowList in Highlights style (max 880px).
  * ListColumns     columns: { label, items }[] — labelled divided lists side by side (Lessons).
+ * ComingSoonActions labels: string[] — greyed, non-link "coming soon" pills for hero
+ *                 actions without a URL yet (place them in CaseHero `media`).
  * NextProject     name, href — "NEXT PROJECT / Name →" + "or ← back to home" (sm+).
  * caseContainer   class string for the 1440px page container (px-5 / md:px-14).
  * Swap            long, short?, at? — show `short` below a breakpoint, `long` above.
@@ -66,3 +68,4 @@ export { Metrics, type Metric } from "./Metrics";
 export { ArrowList, Highlights, ListColumns, type ListColumn } from "./ArrowList";
 export { NextProject } from "./NextProject";
 export { caseContainer, Swap, type Breakpoint } from "./shared";
+export { ComingSoonActions } from "./ComingSoonActions";
