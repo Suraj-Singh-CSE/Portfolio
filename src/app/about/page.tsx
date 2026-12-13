@@ -6,7 +6,7 @@ import { Journey } from "@/components/about/Journey";
 import { Toolbox } from "@/components/about/Toolbox";
 import { Credentials } from "@/components/about/Credentials";
 import { Hobbies } from "@/components/about/Hobbies";
-import { AboutContact } from "@/components/about/AboutContact";
+import { Contact } from "@/components/home/Contact";
 import { bio } from "@/components/about/content";
 import { site } from "@/lib/site";
 
@@ -74,7 +74,7 @@ export default function AboutPage() {
         <Hobbies />
       </CaseSection>
 
-      <AboutContact />
+      <Contact label="06 — Contact" />
     </article>
   );
 }
